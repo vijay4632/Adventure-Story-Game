@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Story</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+
+    <h1 class="title">Interactive Story</h1>
+
+    <section class="story-box">
+      <p class="story-text"><%= text %></p>
+    </section>
+
+    <% if (!ended) { %>
+      <section class="controls">
+        <form action="/enter" method="POST">
+          <button type="submit" class="btn enter">Enter</button>
+        </form>
+
+        <form action="/leave" method="POST">
+          <button type="submit" class="btn leave">Leave</button>
+        </form>
+      </section>
+    <% } %>
+
+    <% if (ended) { %>
+      <p class="end-note">The story has ended.</p>
+    <% } %>
+
+  </main>
+
+</body>
+</html>
